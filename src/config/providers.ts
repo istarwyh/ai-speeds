@@ -123,16 +123,17 @@ export const providers: Provider[] = [
     proxyUrl: 'https://api.siliconflow.cn/',
     originalUrl: 'https://api.siliconflow.cn/v1',
     aliasCommand:
-      'alias siliconflow="ANTHROPIC_BASE_URL=https://api.siliconflow.cn/ ANTHROPIC_API_KEY=sk-siliconflow-xxxxxx ANTHROPIC_MODEL=Pro/moonshotai/Kimi-K2-Instruct claude"',
-    apiKeyUrl: 'https://siliconflow.cn',
+      'alias siliconflow="ANTHROPIC_BASE_URL=https://api.siliconflow.cn/ ANTHROPIC_API_KEY=sk-siliconflow-xxxxxx ANTHROPIC_MODEL=Pro/moonshotai/Kimi-K2.6 claude"',
+    apiKeyUrl: 'https://docs.siliconflow.cn/docs/userguide/quickstart',
     features: ['国内平台', '模型丰富', '中英文场景'],
     specialConfig: {
       envVars: {
         ANTHROPIC_BASE_URL: 'https://api.siliconflow.cn/',
         ANTHROPIC_API_KEY: 'sk-siliconflow-xxxxxx',
-        ANTHROPIC_MODEL: 'Pro/moonshotai/Kimi-K2-Instruct',
+        ANTHROPIC_MODEL: 'Pro/moonshotai/Kimi-K2.6',
       },
-      notes: '这条线路使用 ANTHROPIC_API_KEY，而不是 ANTHROPIC_AUTH_TOKEN。',
+      notes:
+        '新建 API Key 时只会显示一次完整密钥，请当场复制并妥善保存。此线路使用 ANTHROPIC_API_KEY，而不是 ANTHROPIC_AUTH_TOKEN。',
     },
   },
   {
