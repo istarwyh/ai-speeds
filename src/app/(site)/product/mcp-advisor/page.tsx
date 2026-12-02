@@ -16,8 +16,8 @@ import {
 } from 'lucide-react';
 import { SITE_LINKS } from '@/config/site-links';
 
-const compatibilityGuideUrl =
-  'https://github.com/istarwyh/mcpadvisor/blob/main/docs/GETTING_STARTED.zh-CN.md#%E5%B7%B2%E5%8F%91%E5%B8%83%E5%85%BC%E5%AE%B9%E7%89%88%E6%9C%AC';
+const sourceGuideUrl =
+  'https://github.com/istarwyh/mcpadvisor/blob/main/docs/GETTING_STARTED.zh-CN.md#%E7%8E%B0%E4%BB%A3%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA';
 
 const mcpTools = [
   {
@@ -84,7 +84,7 @@ export default function McpAdvisorPage() {
                 rel='noopener noreferrer'
                 className='inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-header-surface active:scale-press'
               >
-                查看源码与兼容版指南
+                查看快速开始
                 <ArrowUpRight size={17} aria-hidden='true' />
               </a>
               <a
@@ -109,9 +109,9 @@ export default function McpAdvisorPage() {
                 <dd className='mt-1 text-sm text-text-muted'>stdio / Streamable HTTP</dd>
               </div>
               <div>
-                <dt className='text-xs font-semibold uppercase tracking-[0.16em] text-text-muted'>npm</dt>
-                <dd className='mt-2 text-2xl font-semibold tracking-tight'>兼容版</dd>
-                <dd className='mt-1 text-sm text-text-muted'>旧客户端与回滚</dd>
+                <dt className='text-xs font-semibold uppercase tracking-[0.16em] text-text-muted'>安装方式</dt>
+                <dd className='mt-2 text-2xl font-semibold tracking-tight'>源码构建</dd>
+                <dd className='mt-1 text-sm text-text-muted'>按项目快速开始配置</dd>
               </div>
             </dl>
           </div>
@@ -253,16 +253,16 @@ export default function McpAdvisorPage() {
               选择本地 stdio 或自托管的 Streamable HTTP。
             </p>
             <p className='mt-3 text-base leading-7 text-text-secondary'>
-              旧客户端或回滚请用兼容示例中的固定版本。这个 npm 示例不会安装现代源码，也不代表本页提供托管入口。
+              以下是源码运行方式，不代表 npm 已发布相同版本，也不代表本页提供托管入口。
             </p>
             <a
-              href={compatibilityGuideUrl}
+              href={sourceGuideUrl}
               target='_blank'
               rel='noopener noreferrer'
               className='mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-floating-border bg-floating-surface px-5 text-sm font-semibold text-text-primary shadow-floating transition hover:-translate-y-0.5 hover:border-primary hover:bg-floating-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-press'
             >
               <Boxes size={17} aria-hidden='true' />
-              查看 npm 1.0.5 兼容指南
+              查看源码构建指南
               <ArrowUpRight size={16} aria-hidden='true' />
             </a>
           </div>
@@ -270,23 +270,17 @@ export default function McpAdvisorPage() {
           <div className='overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-950 shadow-2xl shadow-slate-950/15'>
             <div className='flex items-center gap-3 border-b border-slate-800 px-5 py-4 text-sm text-slate-300'>
               <Terminal size={17} className='text-cyan-300' aria-hidden='true' />
-              Claude Desktop 兼容示例 · npm 1.0.5
+              本地 stdio · 源码构建
             </div>
             <pre className='overflow-x-auto p-5 text-sm leading-7 text-slate-200 sm:p-7'>
-              <code>{`{
-  "mcpServers": {
-    "mcpadvisor": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@xiaohui-wang/mcpadvisor@1.0.5"
-      ]
-    }
-  }
-}`}</code>
+              <code>{`git clone https://github.com/istarwyh/mcpadvisor.git
+cd mcpadvisor
+pnpm install --frozen-lockfile
+pnpm run build
+node build/index.js`}</code>
             </pre>
             <div className='border-t border-slate-800 px-5 py-4 text-xs leading-5 text-slate-400 sm:px-7'>
-              这是仓库文档指定的兼容与回滚版本，不是对 npm 最新版本的说明。
+              请先按指南准备运行环境。最后一条命令启动 stdio 服务，等待 MCP 客户端连接。
             </div>
           </div>
         </div>
