@@ -254,7 +254,11 @@ export default function McpAdvisorPage() {
               本地使用时从 npm 安装 MCP Advisor。需要 Node.js 20 或以上，以及明确支持 MCP 2026-07-28 的客户端。
             </p>
             <p className='mt-3 text-base leading-7 text-text-secondary'>
-              需要自托管 Streamable HTTP？请按<a href={sourceGuideUrl} className='font-semibold underline underline-offset-4'>源码构建指南</a>配置。本页不提供托管服务。
+              需要自托管 Streamable HTTP？请按
+              <a href={sourceGuideUrl} className='font-semibold underline underline-offset-4'>
+                源码构建指南
+              </a>
+              配置。本页不提供托管服务。
             </p>
             <a
               href={mcpAdvisorNpmUrl}
