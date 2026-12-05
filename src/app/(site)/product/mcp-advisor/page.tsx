@@ -16,6 +16,10 @@ import {
 } from 'lucide-react';
 import { SITE_LINKS } from '@/config/site-links';
 
+const mcpAdvisorVersion = '2.0.0';
+const mcpAdvisorPackage = `@xiaohui-wang/mcpadvisor@${mcpAdvisorVersion}`;
+const mcpAdvisorNpmUrl = `${SITE_LINKS.mcpAdvisorNpm}/v/${mcpAdvisorVersion}`;
+
 const sourceGuideUrl =
   'https://github.com/istarwyh/mcpadvisor/blob/main/docs/GETTING_STARTED.zh-CN.md#%E7%8E%B0%E4%BB%A3%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA';
 
@@ -79,12 +83,10 @@ export default function McpAdvisorPage() {
             </p>
             <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
               <a
-                href={SITE_LINKS.mcpAdvisorGettingStarted}
-                target='_blank'
-                rel='noopener noreferrer'
+                href='#start-title'
                 className='inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-header-surface active:scale-press'
               >
-                查看快速开始
+                查看安装方式
                 <ArrowUpRight size={17} aria-hidden='true' />
               </a>
               <a
@@ -110,8 +112,8 @@ export default function McpAdvisorPage() {
               </div>
               <div>
                 <dt className='text-xs font-semibold uppercase tracking-[0.16em] text-text-muted'>安装方式</dt>
-                <dd className='mt-2 text-2xl font-semibold tracking-tight'>源码构建</dd>
-                <dd className='mt-1 text-sm text-text-muted'>按项目快速开始配置</dd>
+                <dd className='mt-2 text-2xl font-semibold tracking-tight'>{mcpAdvisorVersion}</dd>
+                <dd className='mt-1 text-sm text-text-muted'>npm · 本地 stdio</dd>
               </div>
             </dl>
           </div>
@@ -249,20 +251,19 @@ export default function McpAdvisorPage() {
               把它接到支持 MCP 的 AI 助手。
             </h2>
             <p className='mt-5 text-lg leading-8 text-text-secondary'>
-              MCP Advisor 是 Node.js CLI 和 MCP Server。使用支持 MCP 2026-07-28 的客户端时，请按快速开始从源码构建，
-              选择本地 stdio 或自托管的 Streamable HTTP。
+              本地使用时从 npm 安装 MCP Advisor。需要 Node.js 20 或以上，以及明确支持 MCP 2026-07-28 的客户端。
             </p>
             <p className='mt-3 text-base leading-7 text-text-secondary'>
-              以下是源码运行方式，不代表 npm 已发布相同版本，也不代表本页提供托管入口。
+              需要自托管 Streamable HTTP？请按<a href={sourceGuideUrl} className='font-semibold underline underline-offset-4'>源码构建指南</a>配置。本页不提供托管服务。
             </p>
             <a
-              href={sourceGuideUrl}
+              href={mcpAdvisorNpmUrl}
               target='_blank'
               rel='noopener noreferrer'
               className='mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-floating-border bg-floating-surface px-5 text-sm font-semibold text-text-primary shadow-floating transition hover:-translate-y-0.5 hover:border-primary hover:bg-floating-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-press'
             >
               <Boxes size={17} aria-hidden='true' />
-              查看源码构建指南
+              查看 npm 版本 {mcpAdvisorVersion}
               <ArrowUpRight size={16} aria-hidden='true' />
             </a>
           </div>
@@ -270,17 +271,13 @@ export default function McpAdvisorPage() {
           <div className='overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-950 shadow-2xl shadow-slate-950/15'>
             <div className='flex items-center gap-3 border-b border-slate-800 px-5 py-4 text-sm text-slate-300'>
               <Terminal size={17} className='text-cyan-300' aria-hidden='true' />
-              本地 stdio · 源码构建
+              本地 stdio · npm
             </div>
             <pre className='overflow-x-auto p-5 text-sm leading-7 text-slate-200 sm:p-7'>
-              <code>{`git clone https://github.com/istarwyh/mcpadvisor.git
-cd mcpadvisor
-pnpm install --frozen-lockfile
-pnpm run build
-node build/index.js`}</code>
+              <code>{`npx -y ${mcpAdvisorPackage}`}</code>
             </pre>
             <div className='border-t border-slate-800 px-5 py-4 text-xs leading-5 text-slate-400 sm:px-7'>
-              请先按指南准备运行环境。最后一条命令启动 stdio 服务，等待 MCP 客户端连接。
+              在客户端的 stdio 配置中使用此命令。直接在终端运行会等待 MCP 客户端连接。
             </div>
           </div>
         </div>
