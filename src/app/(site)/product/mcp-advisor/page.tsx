@@ -20,8 +20,12 @@ const mcpAdvisorVersion = '2.0.0';
 const mcpAdvisorPackage = `@xiaohui-wang/mcpadvisor@${mcpAdvisorVersion}`;
 const mcpAdvisorNpmUrl = `${SITE_LINKS.mcpAdvisorNpm}/v/${mcpAdvisorVersion}`;
 
-const sourceGuideUrl =
-  'https://github.com/istarwyh/mcpadvisor/blob/main/docs/GETTING_STARTED.zh-CN.md#%E7%8E%B0%E4%BB%A3%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA';
+const gettingStartedGuide = 'https://github.com/istarwyh/mcpadvisor/blob/main/docs/GETTING_STARTED.zh-CN.md';
+const npmConfigUrl = `${gettingStartedGuide}#%E9%80%9A%E8%BF%87-npm-%E5%AE%89%E8%A3%85`;
+const sourceGuideUrl = `${gettingStartedGuide}#%E7%8E%B0%E4%BB%A3%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA`;
+const httpConfigUrl = `${gettingStartedGuide}#%E4%BC%A0%E8%BE%93%E9%85%8D%E7%BD%AE`;
+const sdkVerificationUrl =
+  'https://github.com/istarwyh/mcpadvisor/blob/main/docs/MCP_2026_MIGRATION.md#connect-with-the-official-sdk';
 
 const mcpTools = [
   {
@@ -251,14 +255,18 @@ export default function McpAdvisorPage() {
               把它接到支持 MCP 的 AI 助手。
             </h2>
             <p className='mt-5 text-lg leading-8 text-text-secondary'>
-              本地使用时从 npm 安装 MCP Advisor。需要 Node.js 20 或以上，以及明确支持 MCP 2026-07-28 的客户端。
+              本地使用时从 npm 安装 MCP Advisor。建议使用 Node.js 22 LTS（包要求 Node.js 20 或以上），客户端需明确支持 MCP 2026-07-28。
             </p>
             <p className='mt-3 text-base leading-7 text-text-secondary'>
-              需要自托管 Streamable HTTP？请按
+              需要自托管 Streamable HTTP？先
               <a href={sourceGuideUrl} className='font-semibold underline underline-offset-4'>
-                源码构建指南
+                从源码构建
               </a>
-              配置。本页不提供托管服务。
+              ，再按
+              <a href={httpConfigUrl} className='font-semibold underline underline-offset-4'>
+                HTTP 配置与启动说明
+              </a>
+              启动。本页不提供托管服务。
             </p>
             <a
               href={mcpAdvisorNpmUrl}
@@ -282,6 +290,14 @@ export default function McpAdvisorPage() {
             </pre>
             <div className='border-t border-slate-800 px-5 py-4 text-xs leading-5 text-slate-400 sm:px-7'>
               在客户端的 stdio 配置中使用此命令。直接在终端运行会等待 MCP 客户端连接。
+              <div className='mt-2 flex flex-wrap gap-x-4 gap-y-2'>
+                <a href={npmConfigUrl} className='text-slate-200 underline underline-offset-4'>
+                  查看客户端配置
+                </a>
+                <a href={sdkVerificationUrl} className='text-slate-200 underline underline-offset-4'>
+                  用官方 SDK 验证首次调用
+                </a>
+              </div>
             </div>
           </div>
         </div>
