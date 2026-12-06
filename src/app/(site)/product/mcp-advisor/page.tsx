@@ -255,7 +255,8 @@ export default function McpAdvisorPage() {
               把它接到支持 MCP 的 AI 助手。
             </h2>
             <p className='mt-5 text-lg leading-8 text-text-secondary'>
-              本地使用时从 npm 安装 MCP Advisor。建议使用 Node.js 22 LTS（包要求 Node.js 20 或以上），客户端需明确支持 MCP 2026-07-28。
+              本地使用时从 npm 安装 MCP Advisor。建议使用 Node.js 22 LTS（包要求 Node.js 20 或以上），客户端需明确支持
+              MCP 2026-07-28。
             </p>
             <p className='mt-3 text-base leading-7 text-text-secondary'>
               需要自托管 Streamable HTTP？先
