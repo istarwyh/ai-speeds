@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { SITE_LINKS } from '@/config/site-links';
 
-const mcpAdvisorVersion = '2.0.0';
+const mcpAdvisorVersion = '2.0.1';
 const mcpAdvisorPackage = `@xiaohui-wang/mcpadvisor@${mcpAdvisorVersion}`;
 const mcpAdvisorNpmUrl = `${SITE_LINKS.mcpAdvisorNpm}/v/${mcpAdvisorVersion}`;
 
